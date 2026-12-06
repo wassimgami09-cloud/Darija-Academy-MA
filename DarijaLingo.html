@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarijaLingo - Apprendre le Darija Marocain</title>
+    <style>
+        :root {
+            --primary: #c1272d;
+            --primary-dark: #961b20;
+            --secondary: #006233;
+            --secondary-light: #e6f4ea;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+
+        .nav-tabs {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .section {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            flex: 1;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        .category-select {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid #e0e6ed;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 20px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .flashcard-scene {
+            width: 100%;
+            height: 240px;
+            perspective: 1000px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #e0e6ed;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--secondary-light) 0%, #d4edda 100%);
+            border-color: var(--secondary);
+            transform: rotateY(180deg);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--bg);
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .card-main-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card-sub-text {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .card-back .card-main-text {
+            color: var(--secondary);
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 12px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .fc-counter {
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .fc-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            flex: 1;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-prev { background: #e0e6ed; color: var(--text); }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-success { background: var(--secondary); color: white; }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e0e6ed;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 12px;
+            background: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--secondary);
+            background: var(--secondary-light);
+        }
+
+        .option-btn.correct {
+            border-color: var(--secondary);
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--primary);
+            background: #fdecea;
+            color: var(--primary);
+        }
+
+        .feedback-box {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+
+        .feedback-box.correct {
+            display: block;
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        .feedback-box.wrong {
+            display: block;
+            background: #fdecea;
+            color: var(--primary);
+        }
+
+        .guide-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            max-height: 350px;
+        }
+
+        .guide-item {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .guide-item h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .guide-item p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .lesson-complete {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .lesson-complete h2 {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .lesson-complete p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🇲🇦 Darija<span>Lingo</span></div>
+        <div class="stats">
+            <div class="stat-badge" title="Points d'expérience">⭐ <span id="xp-count">0</span> XP</div>
+            <div class="stat-badge" title="Série de bonnes réponses">🔥 <span id="streak-count">0</span></div>
+        </div>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('flashcards', this)">🗂️ Flashcards</button>
+        <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 Quiz Duo</button>
+        <button class="tab-btn" onclick="switchTab('guide', this)">🔤 Sons (3, 7, 9)</button>
+    </div>
+
+    <div class="container">
+        <!-- SECTION FLASHCARDS -->
+        <div id="flashcards" class="section active">
+            <select id="fc-category" class="category-select" onchange="filterFlashcards()">
+                <option value="all">Toutes les catégories (Tout réviser)</option>
+                <option value="bases">Salutations & Politesse</option>
+                <option value="verbes">Verbes indispensables (Être, Avoir, Pouvoir...)</option>
+                <option value="phrases">Phrases pratiques (Le ballon, Commander...)</option>
+            </select>
+
+            <div class="flashcard-scene" onclick="flipCard()">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <span class="card-tag" id="fc-tag">Catégorie</span>
+                        <div class="card-main-text" id="fc-front-text">Français</div>
+                        <span class="flip-hint">👆 Cliquez sur la carte pour retourner</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <span class="card-tag">Darija Marocain</span>
+                        <div class="card-main-text" id="fc-back-text">Darija</div>
+                        <div class="card-sub-text" id="fc-back-note">Note de prononciation</div>
+                        <span class="flip-hint">👆 Cliquez pour revenir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="fc-counter" id="fc-counter">Carte 1 / 15</div>
+                <div class="fc-controls">
+                    <button class="btn btn-prev" onclick="prevCard()">⬅️ Précédent</button>
+                    <button class="btn btn-next" onclick="nextCard()">Suivant ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION QUIZ -->
+        <div id="quiz" class="section">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div id="quiz-area">
+                <div class="quiz-question" id="q-text">Comment dit-on... ?</div>
+                <div class="options-grid" id="q-options"></div>
+            </div>
+
+            <div>
+                <div class="feedback-box" id="q-feedback"></div>
+                <button class="btn btn-success" id="q-next-btn" style="display: none; width: 100%;" onclick="nextQuestion()">Continuer ➡️</button>
+            </div>
+        </div>
+
+        <!-- SECTION GUIDE DES SONS -->
+        <div id="guide" class="section">
+            <div class="guide-title">Comprendre les chiffres en Darija (Arabizi)</div>
+            <div class="guide-list">
+                <div class="guide-item">
+                    <h4>Le chiffre 3 (ع)</h4>
+                    <p>Un son guttural profond venant du fond de la gorge. Exemple : <strong>3afak</strong> (S'il te plaît), <strong>3andi</strong> (J'ai).</p>
+                </div>
+                <div class="guide-item">
+                    <h4>Le chiffre 7 (ح)</h4>
+                    <p>Un « H » très soufflé et rauque, comme quand on souffle sur ses mains froides. Exemple : <strong>Sba7 lkhir</strong> (Bonjour), <strong>Sma7 liya</strong> (Pardon).</p>
+                </div>
+                <div class="guide-item">
+                    <h4>Le chiffre 9 (ق)</h4>
+                    <p>Un « K » prononcé tout au fond de la gorge. Exemple : <strong>Kan9der</strong> (Je peux), <strong>9ahwa</strong> (Café).</p>
+                </div>
+                <div class="guide-item">
+                    <h4>Le son Kh (خ) vs K (ك)</h4>
+                    <p><strong>Kh</strong> racle la gorge (<em>Khobz</em> = pain). <strong>K</strong> est un K normal comme en français (<em>L'koura</em> = le ballon). Attention à ne pas les confondre !</p>
+                </div>
+                <div class="guide-item">
+                    <h4>La négation (Ma ... -ch)</h4>
+                    <p>Pour dire « ne ... pas », encadrez le verbe avec <strong>ma</strong> devant et <strong>-ch</strong> à la fin. Exemple : <strong>Ma 3andich</strong> (Je n'ai pas), <strong>Ma kan9derch</strong> (Je ne peux pas).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const flashcardsData = [
+            { cat: "bases", catName: "Salutations", fr: "Bonjour (tout moment)", darija: "Salam alaykoum", note: "Réponse : Wa alaykoum salam" },
+            { cat: "bases", catName: "Salutations", fr: "Bonjour (le matin)", darija: "Sba7 lkhir", note: "Le '7' est un H soufflé" },
+            { cat: "bases", catName: "Salutations", fr: "Comment ça va ?", darija: "Labas ?", note: "Réponse : Labas, hamdoullah" },
+            { cat: "bases", catName: "Politesse", fr: "S'il te plaît", darija: "3afak", note: "Se place souvent à la fin" },
+            { cat: "bases", catName: "Politesse", fr: "Merci / D'accord", darija: "Choukran / Wakha", note: "Wakha = OK, d'accord" },
+            { cat: "verbes", catName: "Verbe Être", fr: "Je suis malade (H / F)", darija: "Ana mrid / Ana mrida", note: "Pas de verbe 'être' au présent !" },
+            { cat: "verbes", catName: "Verbe Avoir", fr: "J'ai / Je n'ai pas", darija: "3andi / Ma 3andich", note: "Encadrer par 'ma ... -ch' pour la négation" },
+            { cat: "verbes", catName: "Verbe Vouloir", fr: "Je veux / Je ne veux pas", darija: "Bghit / Ma bghitch", note: "Ex: Bghit atay (Je veux du thé)" },
+            { cat: "verbes", catName: "Verbe Prendre", fr: "Je prends", darija: "Kanakhoud", note: "Verbe de base : Khda" },
+            { cat: "verbes", catName: "Verbe Pouvoir", fr: "Je peux / Tu peux", darija: "Kan9der / Kat9der", note: "Le '9' est un K au fond de la gorge" },
+            { cat: "verbes", catName: "Verbe Comprendre", fr: "Je comprends / Je ne comprends pas", darija: "Kanfhem / Ma kanfhemch", note: "Très utile au début !" },
+            { cat: "verbes", catName: "Verbe Aller", fr: "Je vais", darija: "Kanmchi", note: "Ex: Kanmchi l'souk (Je vais au marché)" },
+            { cat: "phrases", catName: "Demander un objet", fr: "Le ballon, s'il te plaît ?", darija: "L'koura, 3afak ?", note: "Bien prononcer 'koura' avec un K normal" },
+            { cat: "phrases", catName: "Demander un objet", fr: "Je peux prendre le ballon ?", darija: "Kan9der nakhoud l'koura ?", note: "Pas de 'kan-' sur le 2ème verbe" },
+            { cat: "phrases", catName: "Politesse", fr: "Est-ce que je peux prendre ça ?", darija: "Wach yemken liya nakhoud hada ?", note: "'Wach' sert à poser une question" },
+            { cat: "phrases", catName: "Au café", fr: "Un thé, s'il te plaît", darija: "Atay, 3afak", note: "Simple, poli et naturel" }
+        ];
+
+        const quizData = [
+            {
+                q: "Comment dit-on « Le ballon, s'il te plaît ? »",
+                options: ["Al-khora 3afak ?", "L'koura, 3afak ?", "3andi l'koura ?"],
+                correct: 1,
+                explanation: "Bravo ! On contracte l'article en « L' » et on prononce « koura » avec un K normal."
+            },
+            {
+                q: "Comment dit-on « Je peux » en darija ?",
+                options: ["Kan9der", "Kanakhoud", "Kanchreb"],
+                correct: 0,
+                explanation: "Exact ! « Kan9der » vient du verbe 9der (pouvoir)."
+            },
+            {
+                q: "Traduisez : « Je n'ai pas »",
+                options: ["Ma bghitch", "Ma 3andich", "Ma kanfhemch"],
+                correct: 1,
+                explanation: "Parfait ! 3andi (j'ai) encadré par « ma ... -ch » donne « Ma 3andich »."
+            },
+            {
+                q: "Comment dit-on « Je peux prendre le ballon ? »",
+                options: ["Kan9der 3andi l'koura ?", "Kan9der kanakhoud l'koura ?", "Kan9der nakhoud l'koura ?"],
+                correct: 2,
+                explanation: "Super ! Après « kan9der », le 2ème verbe perd son préfixe « ka- » et devient « nakhoud »."
+            },
+            {
+                q: "Que signifie « Sba7 lkhir » ?",
+                options: ["Bonsoir", "Bonjour (le matin)", "Au revoir"],
+                correct: 1,
+                explanation: "Exact ! Sba7 lkhir s'utilise uniquement le matin."
+            },
+            {
+                q: "Quel mot permet de poser une question fermée (Est-ce que...) ?",
+                options: ["Wakha", "Wach", "3afak"],
+                correct: 1,
+                explanation: "Oui ! « Wach » se place au début d'une question (ex: Wach yemken... ?)."
+            }
+        ];
+
+        let currentFilteredCards = [...flashcardsData];
+        let currentCardIndex = 0;
+        let currentQuizIndex = 0;
+        let xp = 0;
+        let streak = 0;
+        let quizAnswered = false;
+
+        updateFlashcardUI();
+        loadQuizQuestion();
+
+        function switchTab(tabId, btnEl) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            btnEl.classList.add('active');
+        }
+
+        function filterFlashcards() {
+            const cat = document.getElementById('fc-category').value;
+            if (cat === 'all') {
+                currentFilteredCards = [...flashcardsData];
+            } else {
+                currentFilteredCards = flashcardsData.filter(c => c.cat === cat);
+            }
+            currentCardIndex = 0;
+            updateFlashcardUI();
+        }
+
+        function updateFlashcardUI() {
+            const cardEl = document.getElementById('flashcard');
+            cardEl.classList.remove('is-flipped');
+
+            setTimeout(() => {
+                const card = currentFilteredCards[currentCardIndex];
+                document.getElementById('fc-tag').textContent = card.catName;
+                document.getElementById('fc-front-text').textContent = card.fr;
+                document.getElementById('fc-back-text').textContent = card.darija;
+                document.getElementById('fc-back-note').textContent = card.note;
+                document.getElementById('fc-counter').textContent = `Carte ${currentCardIndex + 1} / ${currentFilteredCards.length}`;
+            }, 150);
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('is-flipped');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % currentFilteredCards.length;
+            updateFlashcardUI();
+            addXP(2);
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + currentFilteredCards.length) % currentFilteredCards.length;
+            updateFlashcardUI();
+        }
+
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            const qObj = quizData[currentQuizIndex];
+
+            const progress = (currentQuizIndex / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+
+            document.getElementById('q-text').textContent = qObj.q;
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span>${index + 1}.</span> ${opt}`;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            const feedbackBox = document.getElementById('q-feedback');
+            feedbackBox.style.display = 'none';
+            feedbackBox.className = 'feedback-box';
+            document.getElementById('q-next-btn').style.display = 'none';
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const qObj = quizData[currentQuizIndex];
+            const allBtns = document.querySelectorAll('.option-btn');
+            const feedbackBox = document.getElementById('q-feedback');
+
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === qObj.correct) {
+                btnElement.classList.add('correct');
+                feedbackBox.textContent = "✅ " + qObj.explanation;
+                feedbackBox.classList.add('correct');
+                feedbackBox.style.display = 'block';
+                streak++;
+                addXP(10);
+            } else {
+                btnElement.classList.add('wrong');
+                allBtns[qObj.correct].classList.add('correct');
+                feedbackBox.textContent = "❌ Oups ! " + qObj.explanation;
+                feedbackBox.classList.add('wrong');
+                feedbackBox.style.display = 'block';
+                streak = 0;
+            }
+
+            updateStatsUI();
+            document.getElementById('q-next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex >= quizData.length) {
+                document.getElementById('quiz-progress').style.width = `100%`;
+                document.getElementById('quiz-area').innerHTML = `
+                    <div class="lesson-complete">
+                        <h2>🎉 Leçon terminée !</h2>
+                        <p>Vous avez cumulé <strong>${xp} XP</strong>. Continuez comme ça !</p>
+                        <button class="btn btn-success" onclick="restartQuiz()">Recommencer le Quiz 🔄</button>
+                    </div>
+                `;
+                document.getElementById('q-feedback').style.display = 'none';
+                document.getElementById('q-next-btn').style.display = 'none';
+            } else {
+                loadQuizQuestion();
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            document.getElementById('quiz-area').innerHTML = `
+                <div class="quiz-question" id="q-text"></div>
+                <div class="options-grid" id="q-options"></div>
+            `;
+            loadQuizQuestion();
+        }
+
+        function addXP(points) {
+            xp += points;
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('xp-count').textContent = xp;
+            document.getElementById('streak-count').textContent = streak;
+        }
+    </script>
+</body>
+</html>

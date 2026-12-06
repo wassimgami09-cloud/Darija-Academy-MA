@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#58cc02"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Darija">
+<title>Darija Academy – Apprendre le darija marocain</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{--blue:#26398c;--blue2:#e4e9f8;--gold:#f2a900;--ok:#16825a;--ko:#c8372d;--bg:#f3f5fb;--ink:#14182e;--mut:#5d6385;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header h1{font-size:22px}
+.stats{display:flex;gap:14px;font-weight:700}
+nav{display:flex;background:#fff;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:2}
+nav button{flex:1;padding:12px 4px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:4px solid transparent}
+nav button.on{color:var(--blue);border-color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:18px 14px 60px}
+.mod{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--blue2);border-radius:14px;padding:14px;margin-bottom:12px;width:100%;text-align:left}
+.mod:hover{border-color:var(--blue)}
+.mod .em{font-size:30px;width:52px;height:52px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;flex:none}
+.mod b{display:block;font-size:17px}.mod small{color:var(--mut)}
+.bar{height:8px;background:var(--blue2);border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;box-shadow:0 4px 0 #17235f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #17235f}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.btn.ok{background:var(--ok);box-shadow:0 4px 0 #0d5a3d}.btn.ko{background:var(--ko);box-shadow:0 4px 0 #8a1f18}
+.q{background:var(--card);border-radius:16px;padding:20px;border:2px solid var(--blue2)}
+.q h2{font-size:21px;margin-bottom:14px}
+.big{font-family:Georgia,serif;font-size:30px;color:var(--blue);font-weight:700}
+.ar{font-size:26px;direction:rtl;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--blue2);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.good{border-color:var(--ok);background:#e4f5ed}.opt.bad{border-color:var(--ko);background:#fbe7e5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-bottom:2px solid var(--blue2);margin-bottom:12px}
+.chip{background:#fff;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:600;color:var(--blue)}
+.spk{background:var(--gold);border:0;border-radius:50%;width:44px;height:44px;font-size:20px;vertical-align:middle}
+.fb{margin-top:16px;padding:14px;border-radius:12px;font-weight:600}
+.fb.good{background:#e4f5ed;color:#0d5a3d}.fb.bad{background:#fbe7e5;color:#8a1f18}
+.prog{height:12px;background:var(--blue2);border-radius:6px;overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.card{min-height:220px;display:grid;place-items:center;text-align:center;background:var(--card);border:2px solid var(--blue2);border-radius:18px;padding:24px;cursor:pointer;width:100%}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.row .btn{flex:1}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+td{padding:10px 12px;border-bottom:1px solid var(--blue2)}tr.me{background:#fff4d6;font-weight:700}
+.muted{color:var(--mut);font-size:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;display:none;max-width:90%;z-index:9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root{--blue:#58cc02;--blue2:#37464f;--gold:#ffc800;--ok:#58cc02;--ko:#ff4b4b;--bg:#131f24;--ink:#fff;--mut:#afafaf;--card:#131f24}
+body{background:var(--bg)}
+#shell{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100vh}
+#side{border-right:2px solid var(--blue2);padding:20px 12px;position:sticky;top:0;height:100vh}
+.logo{font:800 28px Georgia,serif;color:#58cc02;padding:0 12px 20px}
+.logo span{display:block;font:600 12px system-ui;color:var(--mut)}
+nav{display:block;position:static;background:none;border:0}
+nav button{display:flex;gap:14px;align-items:center;width:100%;padding:10px 14px;border:2px solid transparent;border-radius:12px;text-align:left;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:6px}
+nav button.on{color:#1cb0f6;background:#1c3a4a;border-color:#1899d6}
+main{padding:18px 24px 90px;width:100%;max-width:640px;justify-self:center;margin:0}
+#right{padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.stats{display:flex;justify-content:space-between;margin-bottom:18px;font-weight:800}
+.panel{border:2px solid var(--blue2);border-radius:16px;padding:16px;margin-bottom:16px}
+.panel h3{font:800 18px system-ui;display:flex;justify-content:space-between}
+.panel h3 a{font-size:13px;color:#1cb0f6;cursor:pointer;letter-spacing:.05em}
+.qrow{margin-top:14px}
+.qb{height:16px;background:var(--blue2);border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.qb i{display:block;height:100%;background:var(--gold)}
+.qb em{position:absolute;inset:0;text-align:center;font:800 11px/16px system-ui;color:#fff}
+.unit{background:#58cc02;border-radius:16px;padding:14px 20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;color:#fff;position:sticky;top:8px;z-index:3}
+.unit small{font-weight:800;opacity:.85;letter-spacing:.05em}
+.unit h2{font:800 20px system-ui}
+.unit.lock{background:var(--blue2)}
+.path{display:flex;flex-direction:column;align-items:center;padding:30px 0 24px;gap:18px}
+.node{width:70px;height:62px;border-radius:50%;border:0;font-size:28px;background:#58cc02;box-shadow:0 7px 0 #46a302;color:#fff;position:relative}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 #46a302}
+.node.lock{background:var(--blue2);box-shadow:0 7px 0 #2b3a42;color:#52656d;cursor:not-allowed}
+.node .go{position:absolute;top:-46px;left:50%;transform:translateX(-50%);background:var(--bg);border:2px solid var(--blue2);color:#58cc02;font:800 14px system-ui;padding:6px 12px;border-radius:12px;letter-spacing:.05em;white-space:nowrap}
+.owl{position:absolute;left:-84px;top:-6px;font-size:52px}
+.q,.card{background:var(--bg);border-color:var(--blue2)}
+.big{color:#fff}
+.opt,.chip{background:var(--bg);color:#fff;border-color:var(--blue2)}
+.opt.good{background:#1d3b12;border-color:#58cc02}.opt.bad{background:#40201f;border-color:#ff4b4b}
+.fb.good{background:#1d3b12;color:#89e219}.fb.bad{background:#40201f;color:#ff7878}
+.btn{background:#58cc02;box-shadow:0 4px 0 #46a302;color:#131f24}
+.btn.ghost{background:transparent;color:#1cb0f6;border:2px solid var(--blue2)}
+.btn.ok{background:#58cc02;box-shadow:0 4px 0 #46a302}.btn.ko{background:#ff4b4b;box-shadow:0 4px 0 #ad2c2c;color:#fff}
+table{background:var(--bg);border:2px solid var(--blue2)}tr.me{background:#1c3a4a}
+#side{overflow:auto}
+.sel{border-color:#1cb0f6!important;background:#1c3a4a!important}
+.inp{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--blue2);background:#1f2c33;color:#fff;font:600 18px system-ui;margin:6px 0 14px}
+#chs{margin-top:18px;border-top:2px solid var(--blue2);padding-top:12px}
+.ch{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--mut);padding:6px 14px;font-size:13px;text-align:left;border-radius:8px}
+.ch:hover{background:#1f2c33;color:#fff}.ch small{color:#58cc02;font-weight:700}
+@media(max-width:1000px){#shell{grid-template-columns:1fr}
+#side{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:5;padding:4px;border:0;border-top:2px solid var(--blue2);background:var(--bg)}
+.logo,#chs{display:none}nav{display:flex}nav button{flex-direction:column;justify-content:center;gap:0;font-size:11px;padding:6px 2px;margin:0}
+#right{position:static;height:auto;order:-1;padding-bottom:0}#right .panel{display:none}}
+#side{background:#fff;border-right:2px solid #e5e5e5}
+nav button{color:#777}
+nav button:hover{background:#f2f2f2}
+nav button.on{color:#1cb0f6;background:#ddf4ff;border-color:#84d8ff}
+.logo span{color:#777}
+#chs{border-top-color:#e5e5e5}
+.ch{color:#777}.ch:hover{background:#f2f2f2;color:#222}
+@media(max-width:1000px){#side{border-top:2px solid #e5e5e5;background:#fff}}
+.lw{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5e5}
+:root{--bg:#fff;--ink:#3c3c3c;--mut:#777;--card:#fff;--blue2:#e5e5e5}
+body{background:#fff;color:#3c3c3c}
+.big{color:#3c3c3c}
+.q,.card{background:#fff;border-color:#e5e5e5;color:#3c3c3c}
+.opt,.chip{background:#fff;color:#3c3c3c;border-color:#e5e5e5}
+.opt:hover:not(:disabled){border-color:#1cb0f6}
+.opt.good{background:#d7ffb8;border-color:#58cc02}.opt.bad{background:#ffdfe0;border-color:#ff4b4b}
+.sel{background:#ddf4ff!important;border-color:#84d8ff!important}
+.fb.good{background:#d7ffb8;color:#3d7a00}.fb.bad{background:#ffdfe0;color:#c62828}
+.btn,.btn.ko{color:#fff}.btn.ghost{background:#fff;color:#1cb0f6;border-color:#e5e5e5}
+.node.lock{background:#e5e5e5;box-shadow:0 7px 0 #cfcfcf;color:#afafaf}
+.node .go{background:#fff;border-color:#e5e5e5}
+.unit.lock{background:#e5e5e5;color:#afafaf}
+.inp{background:#f7f7f7;color:#3c3c3c}
+table{background:#fff;border:2px solid #e5e5e5}tr.me{background:#fff4d6}td{border-bottom:1px solid #e5e5e5}
+.qb em{color:#3c3c3c}#toast{background:#3c3c3c}
+.unit{background:var(--c,#58cc02);box-shadow:0 5px 0 var(--d,#46a302);border-radius:18px;padding:16px 22px;margin-bottom:12px}
+.unit.lock{background:#e5e5e5;box-shadow:0 5px 0 #cfcfcf}
+.node{background:var(--c,#58cc02);box-shadow:0 7px 0 var(--d,#46a302);width:76px;height:68px;font-size:32px}
+.node:active{box-shadow:0 2px 0 var(--d,#46a302)}
+.node.done{background:#ffc800;box-shadow:0 7px 0 #d9a300}
+.node.now{animation:pu 1.8s infinite}
+.node.lock{background:#e5e5e5;box-shadow:0 7px 0 #cfcfcf;filter:grayscale(1);opacity:.8}
+.bdg{position:absolute;right:-10px;bottom:-10px;line-height:0}
+.node .go{color:var(--c,#58cc02)}
+@keyframes pu{0%{box-shadow:0 7px 0 var(--d),0 0 0 0 rgba(120,120,120,.35)}100%{box-shadow:0 7px 0 var(--d),0 0 0 18px rgba(120,120,120,0)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{opacity:1}}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#ddf4ff,#fff);border:2px solid #cfeaf9;border-radius:20px;padding:16px 20px;margin-bottom:16px}
+.hw{font-size:56px;line-height:1}
+.tag{display:inline-block;background:#ddf4ff;color:#1899d6;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;margin-bottom:12px}
+.q{border-radius:22px;padding:24px;box-shadow:0 6px 0 #e5e5e5}
+.opt,.chip{border-width:2px 2px 4px;border-radius:14px;padding:14px 16px;font-weight:600;transition:transform .08s}
+.chip{padding:10px 14px}
+.opt:active:not(:disabled),.chip:active{transform:translateY(2px)}
+.card{box-shadow:0 6px 0 #e5e5e5;border-radius:24px;min-height:260px;font-size:18px}
+.spk{background:#1cb0f6;color:#fff;box-shadow:0 3px 0 #1899d6}.spk:active{transform:translateY(2px)}
+.prog{height:16px;border-radius:8px;margin:0;flex:1}.prog i{background:linear-gradient(#89e219,#58cc02);border-radius:8px}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.x{background:none;border:0;font-size:24px;color:#afafaf}.hc{font-weight:800;color:#ff4b4b}
+.stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:8px;font-size:56px}
+.stars svg{animation:pop .5s both}
+.stars svg:nth-child(1){transform:rotate(-12deg);animation-delay:.05s}.stars svg:nth-child(2){animation-delay:.2s}.stars svg:nth-child(3){transform:rotate(12deg);animation-delay:.35s}
+.fb{animation:pop .3s both;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ar2{margin-left:10px;color:#777;font-size:1.05em;direction:rtl;unicode-bidi:isolate}
+.opt2{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px}
+.kb{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;justify-content:center}
+.key{min-width:40px;height:44px;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:10px;background:#fff;font-size:22px;color:#3c3c3c}
+.key:active{transform:translateY(2px)}.key.wide{min-width:90px;font-size:14px}
+.ar2{display:block;margin:2px 0 0;color:#777;font-size:1.15em;direction:rtl;text-align:left;unicode-bidi:isolate}
+.opt .ar2{margin-top:4px;font-weight:500}
+.ar{text-align:left;unicode-bidi:isolate}.card .ar{text-align:center}
+.wel{max-width:520px;margin:0 auto;text-align:center}
+.wel h1{font:800 38px Georgia,serif;color:#58cc02;margin:6px 0}
+.sub{color:#777;font-size:17px}
+.feat{list-style:none;padding:0;text-align:left;margin:18px 0}.feat li{padding:7px 0;font-size:16px}
+.tabs{display:flex;margin-bottom:14px;border-bottom:2px solid #e5e5e5}
+.tabs button{flex:1;background:none;border:0;padding:10px;font-weight:700;color:#777;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:#1cb0f6;border-color:#1cb0f6}
+.wel label{display:block;text-align:left;font-weight:700;margin-top:10px}
+.err{color:#ea2b2b;min-height:22px;font-weight:600;margin:8px 0}
+#shell.bare{grid-template-columns:1fr}#shell.bare #side,#shell.bare #right{display:none}#shell.bare main{padding-bottom:30px}
+.choice{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;color:#3c3c3c;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:16px;padding:14px 16px;margin:10px 0;font-size:17px}
+.choice:hover{border-color:#1cb0f6}.choice.sel2{border-color:#1cb0f6;background:#ddf4ff}.choice .e{font-size:30px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tw{cursor:pointer;border-bottom:2px dotted #1cb0f6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.twtip{position:fixed;z-index:20;background:#3c3c3c;color:#fff;padding:8px 12px;border-radius:10px;font:600 15px system-ui;max-width:80vw;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+main{overflow-x:clip}
+@media(max-width:1000px){
+#shell{min-height:100vh;min-height:100dvh}
+main{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+#side{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+nav button{min-width:0;overflow:hidden;font-size:10px;letter-spacing:0;text-transform:none;line-height:1.1}
+#right{padding-top:calc(12px + env(safe-area-inset-top))}
+.hero{padding:12px 14px}.hw{font-size:44px}
+}
+@media(max-width:560px){
+nav button{font-size:0}nav button span{font-size:22px!important}
+.owl{display:none}
+.q{padding:16px}.big{font-size:26px}.opt,.chip{padding:12px}
+.unit{padding:12px 14px}.unit h2{font-size:17px}
+.path{gap:14px}.path>div{max-width:100%}
+.row .btn{min-width:120px}
+.kb .key{min-width:34px;height:42px}
+.tabs button{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="shell"><aside id="side"><div class="logo">darija<span>academy</span></div><nav id="nav"></nav><div id="chs"></div></aside><main id="app"></main><aside id="right"><div class="stats" id="stats"></div><div class="panel" id="lg"></div><div class="panel" id="qs"></div></aside></div>
+<div id="toast" role="status"></div>
+<script>
+// ---------- Contenu : [darija (phonétique), français, arabe (pour l'audio), exemple facultatif] ----------
+const M=[
+{t:"Salutations & politesse",e:"👋",w:[
+["Salam","Salut / Bonjour","سلام"],["Labas?","Ça va ?","لاباس","Labas? – Bikhir, choukran."],
+["Kifach rakom?","Comment allez-vous ?","كيفاش راكم"],["Bikhir","Bien","بخير"],["Mrhba","Bienvenue","مرحبا"],["Bslama","Au revoir","بسلامة"],
+["Choukran","Merci","شكرا","Choukran bzaf."],["Afak","S'il vous plaît","عافاك"],["Smahli","Excusez-moi / Pardon","سمحلي"],["Wakha","D'accord","واخا"],["Iyeh","Oui","إيه"],["La","Non","لا"]]},
+{t:"Se présenter (pronoms, nombres, âge)",e:"🙋",w:[
+["Ana","Je","أنا"],["Ntina","Tu","نتي"],["Huwa","Il","هو"],["Hiya","Elle","هي"],["Hna","Nous","حنا"],["Ntouma","Vous","نتوما"],["Houma","Ils / Elles","هوما"],
+["Smiti Yassine","Je m'appelle Yassine","سميتي ياسين"],["Chno smitek?","Comment tu t'appelles ?","شنو سميتك"],["Ana men Faransa","Je viens de France","أنا من فرانسا"],
+["Wahed","1","واحد"],["Jouj","2","جوج"],["Tlata","3","تلاتة"],["Rb3a","4","ربعة"],["Khamsa","5","خمسة"],["Setta","6","ستة"],["Sb3a","7","سبعة"],["Tmanya","8","تمانية"],["Ts3oud","9","تسعود"],["3chra","10","عشرة"],
+["Chhal f 3merk?","Quel âge as-tu ?","شحال فعمرك"],["3andi 25 sna","J'ai 25 ans","عندي 25 سنة"]]},
+{t:"Chiffres, jours & temps",e:"🔢",w:[
+["3chrin","20","عشرين"],["Tlatin","30","تلاتين"],["Khamsin","50","خمسين"],["Mya","100","مية"],["Lyoum","Aujourd'hui","اليوم"],["Ghedda","Demain","غدا"],["Lbareh","Hier","البارح"],["Dba","Maintenant","دابا"],
+["Sa3a","Heure","ساعة"],["Chhal fe sa3a?","Quelle heure est-il ?","شحال فالساعة"],["Ltnin","Lundi","التنين"],["Jem3a","Vendredi","الجمعة"],["Lhed","Dimanche","الحد"]]},
+{t:"Nourriture & achats",e:"🍵",w:[
+["Khobz","Pain","خبز"],["Atay","Thé","أتاي"],["Na3na3","Menthe","نعناع"],["Tajine","Tajine","طاجين"],["Khodra","Légumes","خضرة"],["Ma","Eau","ما"],
+["Wahed atay b na3na3, afak","Un thé à la menthe, s'il vous plaît","واحد أتاي بنعناع عافاك"],
+["Bchal hadchi?","C'est combien ?","بشحال هادشي"],["Ghali bzaf","C'est trop cher","غالي بزاف"],["Nqes chwiya","Baissez un peu le prix","نقص شوية"]]},
+{t:"Famille & maison",e:"🏠",w:[
+["Weld","Fils","ولد"],["Bent","Fille","بنت"],["Mima","Maman","ميما"],["Baba","Papa","بابا"],["Khoya","Mon frère","خويا"],["Khti","Ma sœur","ختي"],
+["Dar","Maison","دار"],["Mtbakh","Cuisine","مطبخ"],["Bit","Chambre / pièce","بيت"],["Bab","Porte","باب"]]},
+{t:"Se déplacer",e:"🚕",w:[
+["Fin?","Où ?","فين"],["Limin","À droite","ليمن"],["Lisser","À gauche","ليسر"],["Nichan","Tout droit","نيشان"],["Taxi","Taxi","طاكسي"],
+["Tobis","Bus","طوبيس"],["Tran","Train","طرين"],["Fin kayn l-gare?","Où est la gare ?","فين كاين لكار"],["Wqef hna","Arrêtez-vous ici","وقف هنا"],
+["Qrib","Près","قريب"],["B3id","Loin","بعيد"]]},
+{t:"Verbes essentiels",e:"🗣️",w:[
+["Kla","Il a mangé","كلا"],["Chrab","Il a bu","شرب"],["Mcha","Il est parti","مشا"],["Ja","Il est venu","جا"],["Bghit","Je veux","بغيت"],["Bghit atay","Je veux du thé","بغيت أتاي"],
+["Kan3ref","Je sais","كنعرف"],["Ma kan3refch","Je ne sais pas","ما كنعرفش"],["Fhemt","J'ai compris","فهمت"],["Ma fhemtch","Je n'ai pas compris","ما فهمتش"],["3awd","Répétez","عاود"]]}
+];
+const P=["Ana","Ntina","Huwa","Hna","Ntouma","Houma"];
+const CA={"Manger (présent)":"كنكل كتكل كيكل كنكلو كتكلو كيكلو","Boire (présent)":"كنشرب كتشرب كيشرب كنشربو كتشربو كيشربو","Aller (présent)":"كنمشي كتمشي كيمشي كنمشيو كتمشيو كيمشيو","Parler (présent)":"كنهضر كتهضر كيهضر كنهضرو كتهضرو كيهضرو","Manger (passé)":"كليت كليتي كلا كلينا كليتو كلاو","Aller (passé)":"مشيت مشيتي مشا مشينا مشيتو مشاو","Venir (passé)":"جيت جيتي جا جينا جيتو جاو","Boire (passé)":"شربت شربتي شرب شربنا شربتو شربو"};
+for(const k in CA)CA[k]=CA[k].split(" ");
+const C=[["Manger (présent)","kan-akol,kat-akol,kay-akol,kan-akolo,kat-akolo,kay-akolo"],["Boire (présent)","kan-chrab,kat-chrab,kay-chrab,kan-chrbo,kat-chrbo,kay-chrbo"],
+["Aller (présent)","kan-mchi,kat-mchi,kay-mchi,kan-mchiw,kat-mchiw,kay-mchiw"],["Parler (présent)","kan-hder,kat-hder,kay-hder,kan-hdrou,kat-hdrou,kay-hdrou"],
+["Manger (passé)","klit,kliti,kla,klina,kltiw,klaw"],["Aller (passé)","mchit,mchiti,mcha,mchina,mchitiw,mchaw"],["Venir (passé)","jit,jiti,ja,jina,jitiw,jaw"],["Boire (passé)","chrebt,chrebti,chreb,chrebna,chrebtiw,chrebou"]]
+.map(([v,x])=>({v,f:x.split(",").map((y,i)=>[P[i],y,CA[v][i]])}));
+M[6].c=C;
+const ALL=M.flatMap((m,mi)=>m.w.map((w,i)=>({id:mi+"-"+i,mod:mi,d:w[0],f:w[1],a:w[2],ex:w[3]})));
+const byMod=mi=>ALL.filter(x=>x.mod===mi);
+
+// ---------- État sauvegardé (localStorage) ----------
+const LEG="darija_academy_v1",UK="darija_users",SK="darija_session";
+let K=LEG,S=null;
+const fresh=()=>({xp:0,streak:0,last:"",hearts:5,heartT:0,cards:{},wk:{k:0,xp:0},best:{}});
+function fix(){S.prog=S.prog||{};S.cards=S.cards||{};S.best=S.best||{};S.wk=S.wk||{k:0,xp:0};S.set=Object.assign({ar:true,wr:"lat",kb:true,tw:false},S.set||{});if(!S.v){S.v=2;const o=S.cards,n={};for(const k in o){const m=k.match(/^0-(\d+)$/);if(!m)n[k]=o[k];else{const i=+m[1];if(i===0)n[k]=o[k];else if(i>=3)n["0-"+(i-2)]=o[k]}}S.cards=n}}
+const save=()=>{if(!S)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const users=()=>{try{return JSON.parse(localStorage.getItem(UK))||{}}catch(e){return{}}};
+const today=()=>new Date().toISOString().slice(0,10);
+const weekKey=()=>Math.floor(Date.now()/6048e5);
+function refresh(){
+  if(S.hearts<5&&S.heartT&&Date.now()-S.heartT>18e5){S.hearts=5;S.heartT=0}
+  if(S.wk.k!==weekKey())S.wk={k:weekKey(),xp:0};
+}
+function touchStreak(){
+  if(S.last===today())return;
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.streak=S.last===y?S.streak+1:1;S.last=today();
+}
+function addXP(n){refresh();S.xp+=n;dq().xp+=n;S.wk.xp+=n;touchStreak();save()}
+
+// ---------- Utilitaires ----------
+const $=s=>document.querySelector(s);
+const star=(z,on)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="filter:drop-shadow(0 2px 1px rgba(0,0,0,${on?.3:.12}))"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".5" stop-color="#ffc800"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs><path d="M12 1.9l3.05 6.5 7.1.9-5.25 4.9 1.4 7.05L12 17.6l-6.3 3.65 1.4-7.05L1.85 9.3l7.1-.9z" fill="${on?"url(#sg)":"#e0e0e0"}" stroke="${on?"#d18f00":"#c4c4c4"}" stroke-width=".9" stroke-linejoin="round"/>${on?'<path d="M8.4 9.4l3.6-5.2" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round" fill="none"/>':""}</svg>`;
+const CL=[["#58cc02","#46a302"],["#1cb0f6","#1899d6"],["#ce82ff","#a85fd9"],["#ff9600","#d97e00"],["#ff4b4b","#cc3a3a"],["#2b70c9","#1f58a3"],["#00cd9c","#00a37d"]];
+const TAG={fr2d:"🇫🇷 Traduire en darija",d2fr:"🇲🇦 Traduire en français",listen:"🎧 Écoute",order:"🧩 Mots à assembler",guess:"🃏 Carte à deviner",write:"✍️ Écrire la traduction",match:"🔗 Relier",conj:"💪 Conjugaison"};
+const tw=(t,x)=>{const a=x.a||x.z||"";return S.set.tw&&!(Q&&Q.boss)&&a?`<span class="tw" data-a="${esc(a)}" data-f="${esc(x.f||"")}">${t}</span>`:t};
+const dz=x=>tw(esc(x.d),x)+(S.set.ar&&(x.a||x.z)?`<span class="ar2">${x.a||x.z}</span>`:"");
+const AK="ضصثقفغعهخحجدشسيبلاتنمكطئءؤرىةوزظذأإآڭڤپچ";
+const kbHtml=()=>`<div class="kb" dir="ltr">${[...AK].map(c=>`<button type="button" class="key" onclick="kbd('${c}')">${c}</button>`).join("")}<button type="button" class="key wide" onclick="kbd(' ')">espace</button><button type="button" class="key wide" onclick="kbd('⌫')">⌫</button></div>`;
+function kbd(c){const i=$("#wr");if(!i)return;i.value=c==="⌫"?i.value.slice(0,-1):i.value+c;i.focus()}
+const narb=x=>x.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[ڭگ]/g,"ك").replace(/ڤ/g,"ف").replace(/پ/g,"ب").replace(/چ/g,"ش").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\u0621-\u064A0-9]/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3500)}
+// Audio : synthèse vocale du navigateur (voix arabe). Pour de vrais enregistrements natifs, voir la note dans la réponse.
+function local(txt){
+  if(!("speechSynthesis" in window))return toast("Audio non disponible.");
+  const vs=speechSynthesis.getVoices(),v=vs.find(v=>/ar[-_]MA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang));
+  if(!v)toast("Aucune voix arabe trouvée : ajoutez-en une dans les paramètres vocaux de Windows.");
+  const u=new SpeechSynthesisUtterance(txt);u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;u.rate=.8;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+let curAudio=null;
+// Voix en ligne (Google Traduction, arabe) puis, sans internet, voix arabe du système
+function speak(txt){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(curAudio){curAudio.pause();curAudio=null}
+  if(!navigator.onLine)return local(txt);
+  const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(txt));
+  curAudio=a;a.onerror=()=>local(txt);a.play().catch(()=>local(txt));
+}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+const say=id=>speak(ALL.find(x=>x.id===id).a);
+
+// ---------- Compte, connexion et accueil ----------
+async function hsh(pw,salt){
+  try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}
+  let h=5381;const t=salt+":"+pw;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return "x"+h;
+}
+let authMode="signup";
+function welcome(){
+  $("#shell").classList.add("bare");
+  const su=authMode==="signup";
+  $("#app").innerHTML=`<div class="wel"><div class="hw" style="font-size:84px">🦉</div><h1>Darija Academy</h1>
+  <p class="sub">Apprenez le darija marocain pas à pas, en quelques minutes par jour.</p>
+  <ul class="feat"><li>📖 Des mots et des phrases utiles, en chapitres progressifs</li><li>🎧 Audio, écriture latine et écriture arabe</li><li>🧩 Quiz, cartes, relier, écrire et conjugaison</li><li>🔥 Série de jours, vies, étoiles et ligue pour rester motivé</li></ul>
+  <div class="q"><div class="tabs"><button class="${su?"on":""}" onclick="authMode='signup';welcome()">Créer un compte</button><button class="${su?"":"on"}" onclick="authMode='login';welcome()">Se connecter</button></div>
+  ${su?`<label>Prénom<input id="fn" class="inp" autocomplete="given-name"></label>`:""}
+  <label>E-mail<input id="em" type="email" class="inp" autocomplete="email"></label>
+  <label>Mot de passe<input id="pw" type="password" class="inp" autocomplete="${su?"new-password":"current-password"}" onkeydown="if(event.key==='Enter')submitAuth()"></label>
+  <p id="err" class="err"></p><button class="btn" style="width:100%" onclick="submitAuth()">${su?"Créer mon compte":"Me connecter"}</button>
+  <p class="muted" style="margin-bottom:0">Le compte est enregistré sur cet ordinateur : rien n'est envoyé sur internet.</p></div></div>`;
+}
+async function submitAuth(){
+  const err=m=>{$("#err").textContent=m},su=authMode==="signup";
+  const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value,fn=su?$("#fn").value.trim():"";
+  if(su&&!fn)return err("Entrez votre prénom.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err("Entrez une adresse e-mail valide.");
+  if(pw.length<6)return err("Le mot de passe doit contenir au moins 6 caractères.");
+  const U=users();
+  if(su){
+    const had=!!U[em];if(had){try{localStorage.removeItem("darija_u_"+em)}catch(e){}}
+    const salt=Math.random().toString(36).slice(2);
+    U[em]={name:fn,salt,h:await hsh(pw,salt)};
+    try{localStorage.setItem(UK,JSON.stringify(U));if(!had&&Object.keys(U).length===1){const l=localStorage.getItem(LEG);if(l)localStorage.setItem("darija_u_"+em,l)}}catch(e){return err("Impossible d'enregistrer le compte sur cet ordinateur.")}
+    login(em);
+  }else{
+    const u=U[em];
+    if(!u||u.h!==await hsh(pw,u.salt))return err("E-mail ou mot de passe incorrect.");
+    login(em);
+  }
+}
+function login(em){
+  const u=users()[em];K="darija_u_"+em;ADM_AT=Date.now();
+  if((admGet().ban||{})[em]){try{localStorage.removeItem(SK)}catch(e){}S=null;authMode="login";welcome();$("#err").textContent="Ce compte est banni.";return}
+  try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}
+  S=S||fresh();fix();S.pf=S.pf||{};S.pf.name=u.name;S.pf.email=em;
+  try{localStorage.setItem(SK,em)}catch(e){}
+  save();
+  if(S.pf.done){$("#shell").classList.remove("bare");go("home")}else{OB={s:0,level:"",goal:15,why:""};onboard()}
+}
+function logout(m){try{localStorage.removeItem(SK)}catch(e){}try{if(S&&S.pf){const p=JSON.parse(localStorage.getItem("darija_pres"))||{};delete p[S.pf.email];localStorage.setItem("darija_pres",JSON.stringify(p))}}catch(e){}S=null;authMode="login";welcome();if(typeof m==="string"){const e=$("#err");if(e)e.textContent=m}}
+let OB={s:0,level:"",goal:15,why:""};
+function onboard(){
+  $("#shell").classList.add("bare");
+  const nm=esc(S.pf.name),s=OB.s;let b="";
+  if(s===0)b=`<h2>Enchanté ${nm} ! Quel est votre niveau en darija ?</h2>`+[["debutant","🌱","Je suis débutant(e)","Je pars de zéro"],["mots","🌿","Je connais quelques mots","Salutations, chiffres… je veux consolider"],["parle","🌳","Je parle déjà un peu","Je veux progresser en conversation"]].map(([v,e,t,d])=>`<button class="choice ${OB.level===v?"sel2":""}" onclick="obSet('level','${v}')"><span class="e">${e}</span><span><b>${t}</b><br><small class="muted">${d}</small></span></button>`).join("");
+  if(s===1)b=`<h2>Combien de temps voulez-vous apprendre chaque jour ?</h2>`+[[5,"Décontracté"],[10,"Régulier"],[15,"Sérieux"],[20,"Intense"],[30,"Passionné"]].map(([m,l])=>`<button class="choice ${OB.goal===m?"sel2":""}" onclick="obSet('goal',${m})"><span class="e">⏱️</span><span><b>${m} minutes par jour</b><br><small class="muted">${l}</small></span></button>`).join("");
+  if(s===2)b=`<h2>Pourquoi apprenez-vous le darija ?</h2><p class="muted">Facultatif</p>`+[["voyage","✈️","Voyager au Maroc"],["famille","👨‍👩‍👧","Parler avec ma famille ou mes amis"],["travail","💼","Pour le travail"],["curiosite","🧠","Par curiosité"]].map(([v,e,t])=>`<button class="choice ${OB.why===v?"sel2":""}" onclick="obSet('why','${v}')"><span class="e">${e}</span><b>${t}</b></button>`).join("");
+  if(s===3){const lv={debutant:"Débutant",mots:"Quelques mots",parle:"Je parle déjà"}[OB.level];b=`<div style="text-align:center"><div class="hw" style="font-size:72px">🦉</div><h2>C'est prêt, ${nm} !</h2><p>Niveau : <b>${lv}</b><br>Objectif : <b>${OB.goal} minutes par jour</b></p><p class="muted">${OB.level==="debutant"?"Vous commencez au chapitre 1.":OB.level==="mots"?"Le chapitre 1 est considéré comme acquis : vous commencez au chapitre 2.":"Les chapitres 1 à 3 sont considérés comme acquis : vous commencez au chapitre 4. Vous pourrez toujours les refaire."}</p></div>`}
+  const ok=s===0?OB.level:s===1?OB.goal:true;
+  $("#app").innerHTML=`<div style="max-width:520px;margin:0 auto"><div class="qtop"><div class="prog"><i style="width:${(s+1)/4*100}%"></i></div></div><div class="q">${b}<div class="row">${s>0?`<button class="btn ghost" onclick="OB.s--;onboard()">Retour</button>`:""}<button class="btn" ${ok?"":"disabled"} onclick="obNext()">${s===3?"Commencer à apprendre":"Continuer"}</button></div></div></div>`;
+}
+function obSet(k,v){OB[k]=v;onboard()}
+function obNext(){
+  if(OB.s<3){OB.s++;return onboard()}
+  S.pf.level=OB.level;S.pf.goal=OB.goal;S.pf.why=OB.why;S.pf.done=1;
+  const st=OB.level==="debutant"?0:OB.level==="mots"?1:3;
+  for(let i=0;i<st;i++)S.prog[i]=Math.max(S.prog[i]||0,5);
+  save();$("#shell").classList.remove("bare");go("home");
+}
+function boot(){
+  const e=localStorage.getItem(SK);
+  if(e&&users()[e])login(e);else{authMode=Object.keys(users()).length?"login":"signup";welcome()}
+  setInterval(()=>{if(S&&S.pf&&S.pf.done&&!document.hidden){dq().sec+=15;save();head()}},15000);
+}
+
+// ---------- Navigation ----------
+let tab="home";
+function dq(){if(!S.d||S.d.k!==today())S.d={k:today(),xp:0,ok:0,c:0,sec:0};S.d.sec=S.d.sec||0;return S.d}
+function head(){
+  refresh();const d=dq(),goal=(S.pf&&S.pf.goal)||10;$("#chs").innerHTML=M.map((m,i)=>`<button class="ch" onclick="jump(${i})">${m.e} ${m.t}<small>${Math.min(S.prog[i]||0,5)}/5</small></button>`).join("");
+  $("#stats").innerHTML=`<span>🔥 <span style="color:#ff9600">${S.streak}</span></span><span>${star(20,1)} <span style="color:#e08a00">${S.xp}</span></span><span>❤️ <span style="color:#ff4b4b">${S.hearts}</span></span>`;
+  $("#nav").innerHTML=[["home","🏠","Parcours"],["flash","🃏","Révision"],["train","🎯","Entraînement"],["conj","📖","Conjugaison"],["league","🛡️","Ligue"],["profil","👤","Profil"],["settings","⚙️","Paramètres"]].map(([k,i,l])=>`<button class="${tab===k?"on":""}" aria-label="${l}" onclick="go('${k}')"><span style="font-size:24px">${i}</span>${l}</button>`).join("");
+  $("#lg").innerHTML=`<h3>Ligue Améthyste <a onclick="go('league')">VOIR</a></h3><p style="margin:10px 0 0"><span style="font-size:40px;vertical-align:middle">🔮</span> <b>Vous êtes #${rank()}</b></p>`;
+  $("#qs").innerHTML=`<h3>Quêtes du jour</h3>`+[["⏱️ Apprendre "+goal+" min",Math.floor(d.sec/60),goal],["⚡ Gagner "+goal*2+" XP",d.xp,goal*2],["🎯 Réussir 10 réponses",d.ok,10]].map(([t,v,m])=>`<div class="qrow"><b>${t}</b><div class="qb"><i style="width:${Math.min(v,m)/m*100}%"></i><em>${Math.min(v,m)} / ${m}</em></div></div>`).join("");
+}
+function go(t){tab=t;head();({home,flash,train,conj,league,profil,settings})[t]()}
+
+// ---------- Parcours ----------
+function home(){
+  const off=[0,-45,-70,-35,0];let h=`<div class="hero"><span class="hw">🦉</span><div><b style="font-size:20px">${S.pf.level==="debutant"?"Salam":"Marhba bik"}, ${esc(S.pf.name)} !</b><br><span class="muted">${S.streak?"🔥 "+S.streak+" jour(s) d'affilée, continue !":"Lance ta première leçon et commence ta série."}</span></div></div>`;
+  M.forEach((m,mi)=>{
+    const p=S.prog[mi]||0,open=mi===0||(S.prog[mi-1]||0)>=5;
+    h+=`<div class="unit ${open?"":"lock"}" id="u${mi}" style="--c:${CL[mi%7][0]};--d:${CL[mi%7][1]}"><div><small>CHAPITRE ${mi+1}</small><h2>${m.t}</h2></div><span style="font-size:28px">${m.e}</span></div><div class="path" style="--c:${CL[mi%7][0]};--d:${CL[mi%7][1]}">`;
+    for(let n=0;n<5;n++){
+      const done=n<p,now=open&&n===p,ic=n===4?"🏆":["📖","🎧","✍️","💪"][n];
+      h+=`<div style="transform:translateX(${off[n]}px)"><button class="node ${done?"done":now?"now":"lock"}" ${open&&n<=p?`onclick="startQuiz(${mi},${n})"`:"disabled"} aria-label="${n===4?"Grand exercice du chapitre":"Leçon "+(n+1)}" title="${n===4?"Grand exercice du chapitre":"Leçon "+(n+1)}">${now?'<span class="go">COMMENCER</span><span class="owl">🦉</span>':""}${ic}${done?`<span class="bdg">${star(24,1)}</span>`:""}</button></div>`;
+    }
+    h+=`</div>`;
+  });
+  $("#app").innerHTML=h;
+  const c=document.querySelector(".node .go");if(c)c.closest(".node").scrollIntoView({block:"center"});
+}
+
+// ---------- Quiz ----------
+let Q=null;
+function words(d){return d.replace(/[?,.!]/g,"").split(/\s+/)}
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+function makeQ(it,pool,force){
+  const multi=words(it.d).length>=2;
+  const types=["fr2d","d2fr","listen","guess","write","match"];if(multi)types.push("order","order");
+  let type=force&&force!=="mix"?force:types[Math.random()*types.length|0];
+  if(type==="order"&&!multi)type="fr2d";
+  const others=shuffle(pool.filter(x=>x.id!==it.id&&x.d!==it.d&&x.f!==it.f));
+  if(type==="match"){const g=[it,...others.slice(0,3)];return {type,it,g,ml:shuffle(g),mr:shuffle(g),dn:[],sl:null,er:0}}
+  return {type,it,opts:shuffle([it,...others.slice(0,3)])};
+}
+function conjQ(){
+  const v=C[Math.random()*C.length|0],p=Math.random()*6|0;
+  const o=v.f.map((x,i)=>({id:"c"+v.v+i,d:x[1],verb:v.v,pr:x[0],f:v.v+" – "+x[0],a:"",z:x[2]}));
+  return {type:"conj",it:o[p],opts:shuffle([o[p],...shuffle(o.filter((_,i)=>i!==p)).slice(0,3)])};
+}
+function startQuiz(mi,n,force){
+  refresh();
+  if(S.hearts<=0&&n>=0){const m=Math.max(1,Math.ceil((18e5-(Date.now()-S.heartT))/6e4));return toast("Plus de vies ! Revenez dans environ "+m+" min, ou utilisez l'entraînement libre.")}
+  if(force==="conj"&&!M[mi].c)return toast("La conjugaison se trouve dans le chapitre 7.");
+  const pool=byMod(mi),dp=pool.length>=4?pool:ALL,boss=n===4,free=n<0;
+  let tg,lw=null;
+  if(free)tg=shuffle(force==="order"?pool.filter(x=>words(x.d).length>1):pool).slice(0,10);
+  else if(boss)tg=shuffle(pool);
+  else{const t=pool.filter((_,i)=>i%4===n);lw=t;tg=shuffle([...t,...shuffle(pool.filter(x=>!t.includes(x))).slice(0,Math.max(0,8-t.length))])}
+  let qs=force==="conj"?[]:tg.map(it=>makeQ(it,dp,force));
+  if(M[mi].c&&(!force||force==="mix"||force==="conj"))for(let k=0;k<(force==="conj"?8:boss?8:3);k++)qs.push(conjQ());
+  Q={mi,n,boss,free,learn:lw&&lw.length?lw:null,qs:shuffle(qs),i:0,ok:0,fb:null,picked:[]};
+  renderQ();
+}
+function renderQ(){
+  head();
+  if(Q.learn)return renderLearn();
+  const q=Q.qs[Q.i],it=q.it,done=Q.fb!==null;
+  let body="";
+  if(q.type==="fr2d")body=`<h2>Comment dit-on « ${esc(it.f)} » en darija ?</h2>`+optsHtml(q,x=>dz(x));
+  if(q.type==="d2fr")body=`<h2>Que signifie ce mot ?</h2><div class="big">${tw(esc(it.d),it)} <button class="spk" onclick="say('${it.id}')" aria-label="Écouter">🔊</button></div><div class="ar">${it.a}</div><div style="height:8px"></div>`+optsHtml(q,x=>esc(x.f));
+  if(q.type==="listen")body=`<h2>Écoutez et choisissez la bonne phrase</h2><button class="spk" style="width:64px;height:64px;font-size:28px" onclick="say('${it.id}')" aria-label="Écouter">🔊</button>`+optsHtml(q,x=>dz(x));
+  if(q.type==="order"){
+    const w=q.bank||(q.bank=shuffle(words(it.d)));
+    body=`<h2>Remettez les mots dans l'ordre : « ${esc(it.f)} »</h2><div class="chips">${Q.picked.map((i,k)=>`<button class="chip" ${done?"disabled":""} onclick="unpick(${k})">${esc(w[i])}</button>`).join("")}</div>
+    <div class="chips" style="border:0">${w.map((x,i)=>Q.picked.includes(i)?"":`<button class="chip" ${done?"disabled":""} onclick="pick(${i})">${esc(x)}</button>`).join("")}</div>`+(done?"":`<button class="btn" onclick="checkOrder()" ${Q.picked.length?"":"disabled"}>Vérifier</button>`);
+  }
+  if(q.type==="guess"){
+    body=`<h2>Carte à deviner</h2><p class="muted">Comment dit-on en darija ?</p><div class="big">${esc(it.f)}</div>`;
+    if(!q.show&&!done)body+=`<div class="row"><button class="btn" onclick="Q.qs[Q.i].show=1;renderQ()">Voir la réponse</button></div>`;
+    else body+=`<div class="big" style="color:#58cc02;margin-top:14px">${esc(it.d)} <button class="spk" onclick="say('${it.id}')" aria-label="Écouter">🔊</button></div><div class="ar">${it.a}</div>`+(done?"":`<p class="muted">L'aviez-vous trouvé ?</p><div class="row"><button class="btn ok" onclick="resolve(true)">Je savais</button><button class="btn ko" onclick="resolve(false)">Pas encore</button></div>`);
+  }
+  if(q.type==="write"){
+    const ar=S.set.wr==="ar";
+    body=`<h2>Écrivez la traduction en darija</h2><div class="big">${esc(it.f)}</div><p class="muted">${ar?"En écriture arabe, comme « سلام »":"En lettres latines, comme « kifach rakom ? »"}</p><input id="wr" class="inp" ${ar?'dir="rtl" lang="ar" style="font-size:24px"':""} autocomplete="off" autocapitalize="off" spellcheck="false" ${done?"disabled":""} value="${esc(q.val||"")}" onkeydown="if(event.key==='Enter')checkWrite()">`+(done?"":(ar&&S.set.kb?kbHtml():"")+`<div class="row"><button class="btn" onclick="checkWrite()">Vérifier</button><button class="btn ghost" onclick="toggleWr()">Écrire en ${ar?"latin":"arabe"}</button></div>`);
+  }
+  if(q.type==="match"){
+    const b=(x,side)=>`<button class="opt ${q.dn.includes(x.id)?"good":(side===0&&q.sl===x.id)?"sel":""}" ${q.dn.includes(x.id)||done?"disabled":""} onclick="mpick('${x.id}',${side})">${side?esc(x.f):dz(x)}</button>`;
+    body=`<h2>Reliez chaque mot à sa traduction</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>${q.ml.map(x=>b(x,0)).join("")}</div><div>${q.mr.map(x=>b(x,1)).join("")}</div></div>`;
+  }
+  if(q.type==="conj")body=`<h2>Conjuguez ce verbe</h2><div class="big">${esc(it.verb)} · ${esc(it.pr)}</div><div style="height:8px"></div>`+optsHtml(q,x=>dz(x));
+  let fb="";
+  if(done){
+    fb=`<div class="fb ${Q.fb?"good":"bad"}">${Q.fb?"Bravo ! Zwina 🎉":"Pas tout à fait."}<br>${esc(it.d)} = ${esc(it.f)}${(it.a||it.z)?`<span class="ar2">${it.a||it.z}</span>`:""} ${it.a?`<button class="spk" style="width:34px;height:34px;font-size:15px" onclick="say('${it.id}')">🔊</button>`:""}${it.ex?`<br><span class="muted">Ex. : ${esc(it.ex)}</span>`:""}</div>
+    <div class="row"><button class="btn ${Q.fb?"ok":"ko"}" onclick="next()">Continuer</button></div>`;
+  }
+  $("#app").innerHTML=`<div class="qtop"><button class="x" onclick="go('home')" aria-label="Quitter">✕</button><div class="prog"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><span class="hc">${Q.boss?"🏆":Q.free?"🎯":"❤️ "+S.hearts}</span></div><div class="q"><div class="tag">${TAG[q.type]}</div>${body}${fb}</div>`;
+  if(q.type==="write"&&!done){const w=$("#wr");if(w){w.focus();w.setSelectionRange(w.value.length,w.value.length)}}
+  if(q.type==="listen"&&!done&&!q.played){q.played=1;setTimeout(()=>say(it.id),300)}
+}
+function optsHtml(q,fn){
+  return q.opts.map((o,k)=>{let c="";
+    if(Q.fb!==null){if(o.id===q.it.id)c="good";else if(o.id===q.sel)c="bad"}
+    return `<button class="opt ${c}" ${Q.fb!==null?"disabled":""} onclick="answer(${k})">${fn(o)}</button>`}).join("");
+}
+function answer(k){const q=Q.qs[Q.i];q.sel=q.opts[k].id;resolve(q.sel===q.it.id)}
+function renderLearn(){
+  $("#app").innerHTML=`<div class="q"><h2>Nouveaux mots</h2><p class="muted">Écoutez et répétez chaque mot, puis lancez les exercices.</p>${Q.learn.map(x=>`<div class="lw"><button class="spk" onclick="say('${x.id}')" aria-label="Écouter">🔊</button><div style="flex:1"><b style="font-size:20px">${esc(x.d)}</b><span class="ar2" style="font-size:24px">${x.a}</span><div>${esc(x.f)}</div>${x.ex?`<div class="muted">${esc(x.ex)}</div>`:""}</div></div>`).join("")}<div class="row"><button class="btn" onclick="Q.learn=null;renderQ()">Commencer les exercices</button></div></div><div class="row"><button class="btn ghost" onclick="go('home')">Quitter</button></div>`;
+}
+function toggleWr(){S.set.wr=S.set.wr==="ar"?"lat":"ar";save();renderQ()}
+function checkWrite(){const q=Q.qs[Q.i],v=$("#wr").value;if(!v.trim())return;q.val=v;const isAr=/[\u0600-\u06FF]/.test(v);const a=isAr?narb(v):norm(v),b=isAr?narb(q.it.a||""):norm(q.it.d);resolve(!!b&&(a===b||(b.length>=(isAr?5:6)&&lev(a,b)<=1)))}
+function mpick(id,side){
+  const q=Q.qs[Q.i];if(side===0){q.sl=id;return renderQ()}
+  if(q.sl===null)return toast("Choisissez d'abord un mot à gauche.");
+  if(q.sl===id){q.dn.push(id);q.sl=null;if(q.dn.length===q.g.length)return resolve(q.er<=1)}else{q.er++;q.sl=null;toast("Raté, réessayez.")}
+  renderQ();
+}
+function pick(i){Q.picked.push(i);renderQ()}
+function unpick(k){Q.picked.splice(k,1);renderQ()}
+function checkOrder(){const q=Q.qs[Q.i],w=words(q.it.d);resolve(Q.picked.map(i=>q.bank[i]).join(" ")===w.join(" "))}
+function resolve(ok){
+  Q.fb=ok;
+  if(ok){Q.ok++;dq().ok++;addXP(10)}else if(!Q.boss&&!Q.free){S.hearts--;if(S.hearts<=0)S.heartT=Date.now();save()}
+  renderQ();
+}
+function next(){
+  if(S.hearts<=0)return endQuiz(true);
+  Q.i++;Q.fb=null;Q.picked=[];
+  Q.i>=Q.qs.length?endQuiz(false):renderQ();
+}
+function endQuiz(dead){
+  head();
+  const pct=Math.round(Q.ok/Q.qs.length*100);
+  if(!dead){addXP(20);if(Q.mi>=0){S.best[Q.mi]=Math.max(S.best[Q.mi]||0,pct);if(pct>=(Q.boss?70:60)&&Q.n===(S.prog[Q.mi]||0))S.prog[Q.mi]=Q.n+1}save()}
+  head();
+  $("#app").innerHTML=`<div class="q" style="text-align:center"><div class="stars">${dead?"💔":[1,2,3].map(i=>star(i===2?76:60,i<=(pct>=90?3:pct>=70?2:pct>=60?1:0))).join("")}</div><h2>${dead?"Plus de vies":"Leçon terminée !"}</h2>
+  <p>${Q.ok} bonne(s) réponse(s) sur ${Q.qs.length}${dead?"":" · +"+(Q.ok*10+20)+" XP"}</p>
+  <p class="muted">${dead?"Prenez 30 minutes de pause ou révisez vos cartes en attendant.":(pct<(Q.boss?70:60)?"Il faut au moins "+(Q.boss?70:60)+" % pour valider. ":"Validé ! ")+"Série : "+S.streak+" jour(s) 🔥"}</p>
+  <div class="row"><button class="btn" onclick="go('home')">Retour au parcours</button><button class="btn ghost" onclick="go('flash')">Flashcards</button></div></div>`;
+}
+
+function jump(i){if(tab!=="home")go("home");const u=document.getElementById("u"+i);if(u)u.scrollIntoView({behavior:"smooth",block:"start"})}
+function train(){
+  head();
+  $("#app").innerHTML=`<h2>Entraînement libre</h2><p class="muted">Choisissez un chapitre et un type d'exercice. Aucune vie n'est perdue ici.</p>
+  <label><b>Chapitre</b><select id="tm" class="inp">${M.map((m,i)=>`<option value="${i}">${i+1}. ${m.t}</option>`).join("")}</select></label>
+  <label><b>Exercice</b><select id="tt" class="inp">${[["mix","Tout mélangé"],["guess","Cartes à deviner"],["match","Relier"],["write","Écrire la traduction"],["order","Mots à assembler"],["fr2d","Français → darija"],["d2fr","Darija → français"],["listen","Écoute"],["conj","Conjugaison (chapitre 7)"]].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>
+  <button class="btn" onclick="startQuiz(+$('#tm').value,-1,$('#tt').value)">Commencer</button>`;
+}
+function conj(){
+  head();
+  $("#app").innerHTML=`<h2>Conjugaison</h2><p class="muted">Au présent, le verbe prend kan- (je, nous), kat- (tu, vous) ou kay- (il, ils). Au passé, c'est la terminaison qui change. Exercices dans le chapitre 7 ou en entraînement libre.</p>`+C.map(c=>`<div class="panel"><h3>${c.v}</h3><table>${c.f.map(([p,x,z])=>`<tr><td>${p}</td><td><b>${x}</b><span class="ar2">${z}</span></td></tr>`).join("")}</table></div>`).join("");
+}
+function setOpt(k,v){S.set[k]=v;save()}
+function settings(){
+  head();const st=S.set;
+  $("#app").innerHTML=`<h2>Paramètres</h2>
+  <div class="panel"><h3>Compte</h3><p>👤 <b>${esc(S.pf.name)}</b> · ${esc(S.pf.email)}</p><label><b>Objectif quotidien</b><select class="inp" onchange="S.pf.goal=+this.value;save();head()">${[5,10,15,20,30].map(m=>`<option value="${m}" ${S.pf.goal===m?"selected":""}>${m} minutes par jour</option>`).join("")}</select></label><button class="btn ghost" onclick="logout()">Se déconnecter</button></div>
+  <div class="panel"><h3>Écriture</h3>
+  <label class="opt2"><input type="checkbox" ${st.ar?"checked":""} onchange="setOpt('ar',this.checked)"> Afficher l'écriture arabe à côté du latin</label>
+  <p><b>Écrire les réponses en</b></p>
+  <label class="opt2"><input type="radio" name="wr" ${st.wr==="lat"?"checked":""} onchange="setOpt('wr','lat')"> Lettres latines (kifach rakom)</label>
+  <label class="opt2"><input type="radio" name="wr" ${st.wr==="ar"?"checked":""} onchange="setOpt('wr','ar')"> Écriture arabe (كيفاش راكم)</label>
+  <label class="opt2"><input type="checkbox" ${st.kb?"checked":""} onchange="setOpt('kb',this.checked)"> Clavier arabe à l'écran dans les exercices « écrire »</label></div>
+  <div class="panel"><h3>Aide aux mots</h3><label class="opt2"><input type="checkbox" ${st.tw?"checked":""} onchange="setOpt('tw',this.checked)"> Toucher un mot pour l'entendre ; le laisser 1,75 s (souris ou doigt) pour voir sa traduction juste en dessous</label><p class="muted">Les mots concernés sont soulignés en pointillés. Désactivé pendant le grand exercice de fin de chapitre.</p></div>
+  <div class="panel"><h3>Essayer le clavier arabe</h3><input id="wr" class="inp" dir="rtl" lang="ar" style="font-size:24px" placeholder="اكتب هنا" autocomplete="off">${kbHtml()}
+  <p class="muted">Pour utiliser le clavier arabe de votre ordinateur : Windows, Paramètres, Heure et langue, Langue et région, Ajouter une langue, puis « العربية ». Ensuite, Windows + Espace change de clavier.</p></div>`;
+}
+function profil(){
+  head();const seen=Object.keys(S.cards).length;
+  $("#app").innerHTML=`<h2>Profil</h2><div class="panel"><p>👤 <b>${esc(S.pf.name)}</b> · ${esc(S.pf.email)}</p><p>${star(18,1)} XP total : <b>${S.xp}</b></p><p>🔥 Série : <b>${S.streak}</b> jour(s)</p><p>🃏 Cartes vues : <b>${seen}/${ALL.length}</b></p><p>📘 Chapitres terminés : <b>${M.filter((_,i)=>(S.prog[i]||0)>=5).length}/${M.length}</b></p></div><button class="btn ko" onclick="logout()">Se déconnecter</button>`;
+}
+
+// ---------- Flashcards (répétition espacée type Leitner) ----------
+const GAP=[0,1,3,7,16,35]; // jours entre deux révisions selon la boîte
+let F=null;
+function flash(){
+  const now=Date.now();
+  const due=ALL.filter(x=>S.cards[x.id]&&S.cards[x.id].due<=now);
+  const fresh=ALL.filter(x=>!S.cards[x.id]);
+  F={q:[...shuffle(due),...fresh].slice(0,12),i:0,flip:false,due:due.length,total:ALL.length,seen:Object.keys(S.cards).length};
+  if(!F.q.length){head();$("#app").innerHTML=`<div class="q" style="text-align:center"><div style="font-size:48px">✅</div><h2>Tout est à jour</h2><p class="muted">Aucune carte à réviser maintenant. Revenez demain !</p></div>`;return}
+  card();
+}
+function card(){
+  head();
+  if(F.i>=F.q.length){addXP(15);head();$("#app").innerHTML=`<div class="q" style="text-align:center"><div style="font-size:48px">🧠</div><h2>Session terminée</h2><p>+15 XP · ${F.q.length} carte(s) revue(s)</p><div class="row"><button class="btn" onclick="flash()">Continuer</button><button class="btn ghost" onclick="go('home')">Parcours</button></div></div>`;return}
+  const c=F.q[F.i];
+  const front=`<div><div class="big" style="font-size:36px">${esc(c.d)}</div><div class="ar">${c.a}</div><p><button class="spk" onclick="event.stopPropagation();say('${c.id}')" aria-label="Écouter">🔊</button></p><p class="muted">Touchez la carte pour voir la réponse</p></div>`;
+  const back=`<div><div class="big" style="color:var(--ink)">${esc(c.f)}</div>${c.ex?`<p class="muted">${esc(c.ex)}</p>`:`<p class="muted">${esc(c.d)}</p>`}</div>`;
+  $("#app").innerHTML=`<p class="muted">Carte ${F.i+1}/${F.q.length} · ${F.due} à réviser · ${F.seen}/${F.total} déjà vues</p>
+  <button class="card" onclick="F.flip=true;card()">${F.flip?back:front}</button>
+  ${F.flip?`<div class="row"><button class="btn ko" onclick="rate(0)">À revoir</button><button class="btn ok" onclick="rate(1)">Facile</button></div>`:""}`;
+}
+function rate(easy){
+  const c=F.q[F.i],s=S.cards[c.id]||{box:0};
+  s.box=easy?Math.min(s.box+1,GAP.length-1):0;
+  s.due=Date.now()+(easy?GAP[s.box]*864e5:6e4);
+  S.cards[c.id]=s;dq().c++;save();F.i++;F.flip=false;card();
+}
+
+// ---------- Ligue hebdomadaire (adversaires simulés) ----------
+function board(){
+  const names=["Yassine","Salma","Karim","Imane","Hamza","Nadia","Omar","Zineb","Reda"];
+  const rnd=n=>{let h=0;const s=n+weekKey();for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return 40+h%360};
+  return names.map(n=>({n,xp:rnd(n)})).concat({n:"Vous",xp:S.wk.xp,me:1}).sort((a,b)=>b.xp-a.xp);
+}
+const rank=()=>board().findIndex(x=>x.me)+1;
+function league(){
+  head();const rows=board(),r=rank();
+  $("#app").innerHTML=`<h2>Ligue Améthyste</h2><p class="muted">Vous êtes ${r}${r===1?"er":"e"} sur ${rows.length}. Le classement se remet à zéro chaque semaine. Les autres joueurs sont simulés : l'appli fonctionne hors ligne, sans serveur.</p>
+  <table>${rows.map((x,i)=>`<tr class="${x.me?"me":""}"><td>${i+1}</td><td>${x.n}</td><td>${x.xp} XP</td></tr>`).join("")}</table>`;
+}
+(function(){
+let tm=null,el=null,tip=null,held=false,pt="mouse";
+const hide=()=>{clearTimeout(tm);tm=null;if(tip){tip.remove();tip=null}el=null};
+const on=e=>S&&S.set&&S.set.tw&&e.target.closest?e.target.closest(".tw"):null;
+function show(t){if(!t.isConnected)return;const r=t.getBoundingClientRect();tip=document.createElement("div");tip.className="twtip";tip.textContent=t.dataset.f;document.body.appendChild(tip);const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=(r.bottom+6)+"px";held=pt!=="mouse"}
+function start(t,p){hide();pt=p;el=t;tm=setTimeout(()=>show(t),1750)}
+document.addEventListener("pointerover",e=>{if(e.pointerType==="mouse"){const t=on(e);if(t&&t!==el)start(t,"mouse")}});
+document.addEventListener("pointerout",e=>{if(e.pointerType==="mouse"){const t=on(e);if(t&&!t.contains(e.relatedTarget))hide()}});
+document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"){held=false;const t=on(e);if(t)start(t,e.pointerType)}});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType!=="mouse")hide()}));
+document.addEventListener("scroll",hide,true);
+document.addEventListener("contextmenu",e=>{if(on(e))e.preventDefault()});
+document.addEventListener("click",e=>{const t=on(e);if(!t)return;if(held){held=false;return}speak(t.dataset.a);hide()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&typeof Q!=="undefined"&&Q&&Q.fb!==null&&document.querySelector(".fb")&&e.target.tagName!=="BUTTON"){e.preventDefault();next()}});
+})();
+var ADM_AT=0,POVCSS="";
+function admGet(){try{return JSON.parse(localStorage.getItem("darija_admin"))||{}}catch(e){return{}}}
+setInterval(()=>{
+  if(!S||!S.pf||!S.pf.email)return;const em=S.pf.email,a=admGet();
+  if((a.ban||{})[em])return logout("Votre compte a été banni.");
+  if((a.kick||{})[em]>ADM_AT)return logout("Vous avez été déconnecté par l'administrateur.");
+  if((a.xp||{})[em]){const n=a.xp[em];delete a.xp[em];try{localStorage.setItem("darija_admin",JSON.stringify(a))}catch(e){}refresh();S.xp+=n;dq().xp+=n;S.wk.xp+=n;save();head();toast("+"+n+" XP offerts !")}
+  try{const p=JSON.parse(localStorage.getItem("darija_pres"))||{};p[em]=Date.now();localStorage.setItem("darija_pres",JSON.stringify(p));
+  if(!POVCSS)POVCSS=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  localStorage.setItem("darija_pov_"+em,JSON.stringify({t:Date.now(),c:POVCSS,h:$("#shell").outerHTML}))}catch(e){}
+},2000);
+boot();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+</body>
+</html>
